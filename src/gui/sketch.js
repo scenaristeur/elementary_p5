@@ -2,7 +2,7 @@ import Cercle from "./circle";
 
 
 console.log('Chargement de p5');
-let afficheX = 320
+let afficheX = 310
 let afficheY = 30
 let selects = []
 

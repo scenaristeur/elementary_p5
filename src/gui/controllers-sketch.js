@@ -1,6 +1,6 @@
 let gui, bdr,
-    temps = [90, 135, 30, 36],
-    steps = [6, 4, 9, 12],
+    temps = [90, 45, 30, 36],
+    steps = [8, 4, 6, 12],
     isRotating = false; // Global variable to control rotation
 reset = false
 
@@ -83,6 +83,7 @@ function createGUI() {
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
+        .value(steps[0])
         .setAction((info) => {
             steps[0] = round(info.value % 24)
         }
@@ -91,6 +92,7 @@ function createGUI() {
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
+        .value(steps[1])
         .setAction((info) => {
             steps[1] = round(info.value % 24)
         }
@@ -99,6 +101,7 @@ function createGUI() {
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
+        .value(steps[2])
         .setAction((info) => {
             steps[2] = round(info.value % 24)
         }
@@ -107,6 +110,7 @@ function createGUI() {
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
+        .value(steps[3])
         .setAction((info) => {
             steps[3] = round(info.value % 24)
         }

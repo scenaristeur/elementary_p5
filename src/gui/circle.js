@@ -29,12 +29,17 @@ class Cercle {
             this.select.option((i + 1) + " : " + synth.getTimbreName(0, i), i);
         }
         // this.select.color = this.color
-        this.select.selected(0);
+        this.select.selected(this.id * 4);
+        // console.log(this.select)
+        // console.log(this.select.elt)//.parent()
+        this.select.changed(this.stopSound)
+        this.lastNote = 60
     }
 
     init() {
         this.lastStepIndex = 0;
         this.angle = 0
+        this.stopSound()
         // synth.setTimbre(timbres[this.id])
 
     }
@@ -44,6 +49,7 @@ class Cercle {
         this.p.circle(x, y, this.radius);
         this.p.text(temps[this.id], this.afficheX, this.afficheY + this.id * 20);
         this.p.text(steps[this.id], this.afficheX + 30, this.afficheY + this.id * 20);
+        this.p.text(this.lastNote, this.afficheX + 60, this.afficheY + this.id * 20);
     }
 
     drawNeedle(x, y) {
@@ -75,17 +81,39 @@ class Cercle {
             //     this.noteEmitter.emit("stop", { midiNote, instrument: this.instrument });
             //     console.log("stop");
             // }, 100);
+            // let note = this.lastNote + this.getRandomIntInclusive(-2, 2)
+            let note = this.getDoMaj()
             let prog = synth.getTimbreName(0, this.select.selected())
             synth.send([0xc0, this.select.selected()]);
-            synth.send([0x90, 60, 40]); // NoteOn:ch1 Note#:60 Velocity:100
-            console.log("send", this.select.selected(), prog)
+            synth.send([0x90, note, this.getRandomIntInclusive(20, 60)]); // channel/note, velocity
+            console.log("send", this.select.selected(), prog, note)
             this.lastStepIndex = currentStepIndex;
+            this.lastNote = note
+        }
+    }
+    stopSound() {
+        if (synth) {
+            // synth.send([0xc0, p]);
+            synth = new WebAudioTinySynth({ quality: 1, useReverb: 0 });
         }
     }
 
     updateAngle(frameRate) {
         this.angle += (temps[this.id] / frameRate);
     }
+
+    getDoMaj() {
+        // let dogamme = [60, 64, 67, 71]
+        let dogamme = [60, 62, 64, 65, 69, 71]
+        return dogamme[Math.floor(Math.random() * dogamme.length)];
+    }
+    getRandomIntInclusive(min, max) {
+        const minCeiled = Math.ceil(min);
+        const maxFloored = Math.floor(max);
+        return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled); // The maximum is inclusive and the minimum is inclusive
+    }
+
+
 }
 
 export default Cercle;
