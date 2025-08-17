@@ -1,5 +1,6 @@
 import Cercle from "./circle";
 
+
 console.log('Chargement de p5');
 let afficheX = 320
 let afficheY = 30
@@ -56,6 +57,7 @@ class P5Sketch {
                 circle.updateAngle(this.p.frameRate());
             });
         }
+
     }
 }
 

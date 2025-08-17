@@ -1,3 +1,11 @@
+let synth = new WebAudioTinySynth({ quality: 1, useReverb: 0 });
+const timbres = {
+    0: '[{ w: "sine", v: .4, d: 0.7, r: 0.1, }, { w: "triangle", v: 3, d: 0.7, s: 0.1, g: 1, a: 0.01, k: -1.2 }]', // grand piano
+    1: '[{w:"sine",v:0.3,d:0.5,f:1,},{w:"triangle",v:5,t:3,f:-1,d:1,s:0.1,g:1,}]', // 25 accostic guitar nylon
+    2: '[{w:"sine",v:0.3,d:0.2,r:0.2,},{w:"sine",v:7,t:11,d:0.03,g:1,}]', //xylophone
+    3: '[{w:"sine",v:0.7,d:0.1,r:0.1,},{w:"sine",v:22,t:7,d:0.05,g:1,}]' // agogo
+}
+
 class Cercle {
     constructor(p, id, color, radius, noteEmitter, afficheX, afficheY, instrument = "piano") {
         this.p = p;
@@ -15,6 +23,8 @@ class Cercle {
     init() {
         this.lastStepIndex = 0;
         this.angle = 0
+        // synth.setTimbre(timbres[this.id])
+        synth.setProgram(this.id, this.id)
     }
     drawCircle(x, y) {
         this.p.noFill();
@@ -47,12 +57,16 @@ class Cercle {
         const stepAngle = 360 / steps[this.id];
         const currentStepIndex = Math.floor(this.angle / stepAngle);
         if (steps[this.id] != 0 && currentStepIndex !== this.lastStepIndex) {
-            const midiNote = 60 + (this.radius / 50) * 2; // Different MIDI note for each circle
-            this.noteEmitter.emit("play", { midiNote, instrument: this.instrument });
-            setTimeout(() => {
-                this.noteEmitter.emit("stop", { midiNote, instrument: this.instrument });
-                console.log("stop");
-            }, 100);
+            // const midiNote = 60 + (this.radius / 50) * 2; // Different MIDI note for each circle
+            // this.noteEmitter.emit("play", { midiNote, instrument: this.instrument });
+            // setTimeout(() => {
+            //     this.noteEmitter.emit("stop", { midiNote, instrument: this.instrument });
+            //     console.log("stop");
+            // }, 100);
+            let prog = synth.getTimbreName(0, this.id * 2)
+            synth.send([0xc0, this.id * 2]);
+            synth.send([0x90, 60, 40]); // NoteOn:ch1 Note#:60 Velocity:100
+            console.log("send", prog)
             this.lastStepIndex = currentStepIndex;
         }
     }
