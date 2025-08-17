@@ -18,13 +18,25 @@ class Cercle {
         this.afficheX = afficheX;
         this.afficheY = afficheY;
         this.instrument = instrument;
+        this.select = null
+        synth.setProgram(this.id, this.id)
+        // https://github.com/g200kg/webaudio-tinysynth/blob/master/soundedit.html
+        this.select = this.p.createSelect();
+        this.select.position(0 + this.id * 150, 500);
+        for (var i = 0; i < 128; ++i) {
+            // o.innerHTML = (i + 1) + " : " + synth.getTimbreName(0, i);
+            // document.getElementById("prog").appendChild(o);
+            this.select.option((i + 1) + " : " + synth.getTimbreName(0, i), i);
+        }
+        // this.select.color = this.color
+        this.select.selected(0);
     }
 
     init() {
         this.lastStepIndex = 0;
         this.angle = 0
         // synth.setTimbre(timbres[this.id])
-        synth.setProgram(this.id, this.id)
+
     }
     drawCircle(x, y) {
         this.p.noFill();
@@ -63,10 +75,10 @@ class Cercle {
             //     this.noteEmitter.emit("stop", { midiNote, instrument: this.instrument });
             //     console.log("stop");
             // }, 100);
-            let prog = synth.getTimbreName(0, this.id * 2)
-            synth.send([0xc0, this.id * 2]);
+            let prog = synth.getTimbreName(0, this.select.selected())
+            synth.send([0xc0, this.select.selected()]);
             synth.send([0x90, 60, 40]); // NoteOn:ch1 Note#:60 Velocity:100
-            console.log("send", prog)
+            console.log("send", this.select.selected(), prog)
             this.lastStepIndex = currentStepIndex;
         }
     }

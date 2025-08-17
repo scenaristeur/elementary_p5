@@ -4,6 +4,7 @@ import Cercle from "./circle";
 console.log('Chargement de p5');
 let afficheX = 320
 let afficheY = 30
+let selects = []
 
 class P5Sketch {
     constructor(p, noteEmitter) {
@@ -20,12 +21,15 @@ class P5Sketch {
             new Cercle(p, 2, "blue", this.radius, this.noteEmitter, afficheX, afficheY),
             new Cercle(p, 3, "yellow", this.radius, this.noteEmitter, afficheX, afficheY),
         ];
+
     }
 
     async setup() {
         let p5canvas = this.p.createCanvas(400, 300);
         for (const circle of this.circles) {
             await circle.init();
+            // selects[circle.id] = createSelect();
+            // selects[circle.id].position(0 + circle.id * 150, 500);
         }
     }
 
