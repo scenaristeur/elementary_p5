@@ -1,6 +1,6 @@
 let gui, bdr,
-    temps = [90, 45, 180, 360],
-    steps = [12, 12, 12, 12],
+    temps = [90, 135, 30, 36],
+    steps = [6, 4, 9, 12],
     isRotating = false; // Global variable to control rotation
 reset = false
 

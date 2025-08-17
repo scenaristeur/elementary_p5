@@ -1,14 +1,21 @@
+
 console.log('Chargement de p5');
 let afficheX = 320
 let afficheY = 30
 
 class P5Sketch {
-    constructor(p) {
+    constructor(p, noteEmitter) {
         this.p = p;
         this.radius = 50;
 
         this.gui = null;
         this.angle = [0, 0, 0, 0];
+        this.lastStepIndex0 = -1;
+        this.lastStepIndex1 = -1;
+        this.lastStepIndex2 = -1;
+        this.lastStepIndex3 = -1;
+
+        this.noteEmitter = noteEmitter
     }
 
     drawNeedle(x, y, radius, angle) {
@@ -25,7 +32,7 @@ class P5Sketch {
             this.p.push();
             this.p.translate(x, y);
             this.p.rotate(this.p.radians(i * stepAngle) - Math.PI / 2);
-            this.p.rect(radius / 2 - 5, -2.5, 10, 10); // Draw a small square as a step
+            this.p.rect(radius / 2, -2.5, 10, 10); // Draw a small square as a step
             this.p.pop();
         }
     }
@@ -38,6 +45,10 @@ class P5Sketch {
         this.p.background(25);
         if (reset == true) {
             this.angle = [0, 0, 0, 0];
+            this.lastStepIndex0 = -1;
+            this.lastStepIndex1 = -1;
+            this.lastStepIndex2 = -1;
+            this.lastStepIndex3 = -1;
             reset = false;
         }
         const centerX = this.p.width / 2;
@@ -83,6 +94,77 @@ class P5Sketch {
             this.angle[1] += (temps[1] / frameRate);
             this.angle[2] += (temps[2] / frameRate);
             this.angle[3] += (temps[3] / frameRate);
+
+            // Detection logic for the first circle
+            const stepAngle0 = 360 / steps[0];
+            const currentStepIndex0 = Math.floor(this.angle[0] / stepAngle0);
+            if (steps[0] != 0 && currentStepIndex0 !== this.lastStepIndex0) {
+                console.log("tic")
+                const midiNote = 60
+                this.noteEmitter.emit("play", { midiNote })
+                setTimeout(() => {
+                    this.noteEmitter.emit("stop", { midiNote })
+                    console.log("stop")
+                }, "100");
+
+                this.lastStepIndex0 = currentStepIndex0;
+            }
+            // if (this.angle[0] % 360 === 0) {
+            //     const midiNote = 62
+            //     this.noteEmitter.emit("play", { midiNote })
+            // }
+
+            // Detection logic for the second circle
+            const stepAngle1 = 360 / steps[1];
+            const currentStepIndex1 = Math.floor(this.angle[1] / stepAngle1);
+            if (steps[1] != 0 && currentStepIndex1 !== this.lastStepIndex1) {
+
+                const midiNote = 64
+                this.noteEmitter.emit("play", { midiNote })
+                setTimeout(() => {
+                    this.noteEmitter.emit("stop", { midiNote })
+                    console.log("stop")
+                }, "100");
+                this.lastStepIndex1 = currentStepIndex1;
+            }
+            // if (this.angle[1] % 360 === 0) {
+            //     const midiNote = 66
+            //     this.noteEmitter.emit("play", { midiNote })
+            // }
+
+            // Detection logic for the third circle
+            const stepAngle2 = 360 / steps[2];
+            const currentStepIndex2 = Math.floor(this.angle[2] / stepAngle2);
+            if (steps[2] != 0 && currentStepIndex2 !== this.lastStepIndex2) {
+                const midiNote = 68
+                this.noteEmitter.emit("play", { midiNote })
+                setTimeout(() => {
+                    this.noteEmitter.emit("stop", { midiNote })
+                    console.log("stop")
+                }, "100");
+                this.lastStepIndex2 = currentStepIndex2;
+            }
+            // if (this.angle[2] % 360 === 0) {
+            //     const midiNote = 70
+            //     this.noteEmitter.emit("play", { midiNote })
+            // }
+
+            // Detection logic for the fourth circle
+            const stepAngle3 = 360 / steps[3];
+            const currentStepIndex3 = Math.floor(this.angle[3] / stepAngle3);
+            if (steps[3] != 0 && currentStepIndex3 !== this.lastStepIndex3) {
+                const midiNote = 72
+                this.noteEmitter.emit("play", { midiNote })
+                setTimeout(() => {
+                    this.noteEmitter.emit("stop", { midiNote })
+                    console.log("stop")
+                }, "100");
+                this.lastStepIndex3 = currentStepIndex3;
+            }
+            // if (this.angle[3] % 360 === 0) {
+            //     const midiNote = 74
+            //     this.noteEmitter.emit("play", { midiNote })
+            // }
         }
     }
 }
