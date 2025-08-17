@@ -32,7 +32,7 @@ class P5Sketch {
     }
 
     draw() {
-        this.p.background(255);
+        this.p.background(25);
         const centerX = this.p.width / 2;
         const centerY = this.p.height / 2;
 
