@@ -16,10 +16,10 @@ class P5Sketch {
         this.noteEmitter = noteEmitter;
 
         this.circles = [
-            new Cercle(p, 0, "red", this.radius, this.noteEmitter, afficheX, afficheY, "piano"),
-            new Cercle(p, 1, "green", this.radius, this.noteEmitter, afficheX, afficheY, "guitar"),
-            new Cercle(p, 2, "blue", this.radius, this.noteEmitter, afficheX, afficheY),
             new Cercle(p, 3, "yellow", this.radius, this.noteEmitter, afficheX, afficheY),
+            new Cercle(p, 2, "blue", this.radius, this.noteEmitter, afficheX, afficheY),
+            new Cercle(p, 1, "green", this.radius, this.noteEmitter, afficheX, afficheY, "guitar"),
+            new Cercle(p, 0, "red", this.radius, this.noteEmitter, afficheX, afficheY, "piano"),
         ];
 
     }

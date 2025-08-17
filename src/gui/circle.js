@@ -22,7 +22,7 @@ class Cercle {
         synth.setProgram(this.id, this.id)
         // https://github.com/g200kg/webaudio-tinysynth/blob/master/soundedit.html
         this.select = this.p.createSelect();
-        this.select.position(0 + this.id * 150, 500);
+        this.select.position(20 + this.id * 200, 400);
         for (var i = 0; i < 128; ++i) {
             // o.innerHTML = (i + 1) + " : " + synth.getTimbreName(0, i);
             // document.getElementById("prog").appendChild(o);
@@ -86,7 +86,7 @@ class Cercle {
             let prog = synth.getTimbreName(0, this.select.selected())
             synth.send([0xc0, this.select.selected()]);
             synth.send([0x90, note, this.getRandomIntInclusive(20, 60)]); // channel/note, velocity
-            console.log("send", this.select.selected(), prog, note)
+            // console.log("send", this.select.selected(), prog, note)
             this.lastStepIndex = currentStepIndex;
             this.lastNote = note
         }
