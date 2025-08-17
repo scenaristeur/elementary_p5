@@ -40,7 +40,7 @@ class P5Sketch {
         this.p.circle(centerX, centerY, this.radius * 4);
         // this.p.fill(255, 255, 0);
         this.p.text(temps[3], centerX + 120, centerY + 40);
-        this.p.text(s, centerX, centerY + 10);
+
     }
 
 }

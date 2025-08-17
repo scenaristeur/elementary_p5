@@ -1,5 +1,5 @@
-let gui, bdr, s = 80, b = 55;
-temps = [100, 100, 100, 100];
+let gui, bdr,
+    temps = [100, 100, 100, 100];
 
 function setup() {
     let p5canvas = createCanvas(640, 310);
@@ -19,11 +19,11 @@ function draw() {
 }
 
 function createGUI() {
-    gui.scheme('rouge').textSize(16);
-    let grid = gui.grid(70, 50, 500, 210);
-    grid.insets(6, 3).size([30, 5, 30, 5, 30], [30, 30, 150]);
+    gui.scheme('blue').textSize(16);
+    let grid = gui.grid(70, 50, 550, 260).cols(6)
+    grid.insets(8, 3).size([30, 5, 30, 5, 30], [30, 30, 150]);
     // temps 0 rouge
-    // gui.label('lbl0', ...grid.cell(0, 0, 1, 1)).scheme('rouge').text('HUE');
+    gui.label('rouge', ...grid.cell(0, 0, 1, 1)).scheme('red').text('ROUGE');
     gui.label('lblRouge', ...grid.cell(0, 1, 1, 1)).scheme('red').text(temps[0]);
     gui.knob('knbRouge', ...grid.cell(0, 2, 1, 1));
     gui.$('knbRouge').scheme('red').transparent().track(16).mode('a')
@@ -32,27 +32,34 @@ function createGUI() {
             temps[0] = round(info.value % 360); gui.$('lblRouge').text(nfs(temps[0], 0, 0));
         })
     // temps 1 vert
-    gui.label('lbl1', ...grid.cell(2, 0, 1, 1)).scheme('green').text('SATURATION');
-    gui.label('lblSat', ...grid.cell(2, 1, 1, 1)).scheme('green').text(s);
-    gui.knob('knbSat', ...grid.cell(2, 2, 1, 1));
-    gui.$('knbSat').scheme('green').transparent().track(16).mode('a')
-        // .turnangle(300)
-        .limits(0, 100).value(s).ticks(10, 2)
+    gui.label('vert', ...grid.cell(2, 0, 1, 1)).scheme('green').text('VERT');
+    gui.label('lblVert', ...grid.cell(2, 1, 1, 1)).scheme('green').text(temps[1]);
+    gui.knob('knbVert', ...grid.cell(2, 2, 1, 1));
+    gui.$('knbVert').scheme('green').transparent().track(16).mode('a')
+        .limits(0, 360).value(temps[1]).ticks(8, 3)
         .setAction(info => {
-            s = info.value; gui.$('lblSat').text(nfs(s, 1, 1));
+            temps[1] = round(info.value % 360); gui.$('lblVert').text(nfs(temps[1], 0, 0));
         })
     // temps 2 bleu
-    gui.label('lbl2', ...grid.cell(4, 0, 1, 1)).scheme('green').text('BRIGHTNESS');
-    gui.label('lblBri', ...grid.cell(4, 1, 1, 1)).scheme('green').text(b);
-    gui.knob('knbBri', ...grid.cell(4, 2, 1, 1));
-    gui.$('knbBri').scheme('green').transparent().track(16).mode('a')
+    gui.label('bleu', ...grid.cell(4, 0, 1, 1)).scheme('blue').text('BLEU');
+    gui.label('lblBleu', ...grid.cell(4, 1, 1, 1)).scheme('blue').text(temps[2]);
+    gui.knob('knbBleu', ...grid.cell(4, 2, 1, 1));
+    gui.$('knbBleu').scheme('blue').transparent().track(16).mode('a')
         // .turnangle(300)
-        .limits(0, 100).value(b).ticks(10, 2)
+        .limits(0, 100).value(temps[2]).ticks(10, 2)
         .setAction(info => {
-            b = info.value; gui.$('lblBri').text(nfs(b, 1, 1));
+            temps[2] = info.value; gui.$('lblBleu').text(nfs(temps[2], 1, 1));
         })
     // temps 3 jaune
-    // ...
+    // gui.label('jaune', ...grid.cell(6, 0, 1, 1)).scheme('yellow').text('JAUNE');
+    // gui.label('lblJaune', ...grid.cell(6, 1, 1, 1)).scheme('yellow').text(temps[3]);
+    // gui.knob('knbJaune', ...grid.cell(6, 2, 1, 1));
+    // gui.$('knbJaune').scheme('yellow').transparent().track(16).mode('a')
+    //     // .turnangle(300)
+    //     .limits(0, 100).value(temps[3]).ticks(10, 2)
+    //     .setAction(info => {
+    //         temps[3] = info.value; gui.$('lblJaune').text(nfs(temps[3], 1, 1));
+    //     })
 
     // Grid border
     bdr = grid.border(0, 0, grid.nbrCols, grid.nbrRows);
