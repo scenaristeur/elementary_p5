@@ -1,8 +1,16 @@
 let gui, bdr,
     temps = [90, 45, 30, 36],
     steps = [8, 4, 6, 12],
-    isRotating = false; // Global variable to control rotation
-reset = false
+    notes = {
+        0: [],
+        1: [],
+        2: [],
+        3: []
+    }
+isRotating = false; // Global variable to control rotation
+reset = false,
+    edit = null
+
 
 function setup() {
     let p5canvas = createCanvas(640, 310);
@@ -79,7 +87,7 @@ function createGUI() {
         });
 
     // sliders
-    gui.slider('sldRouge', 50, height - 40, width - 100, 10).scheme('red')
+    gui.slider('sldRouge', 50, 270, width - 100, 10).scheme('red')
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
@@ -88,7 +96,7 @@ function createGUI() {
             steps[0] = round(info.value % 24)
         }
         );
-    gui.slider('sldVert', 50, height - 30, width - 100, 10).scheme('green')
+    gui.slider('sldVert', 50, 280, width - 100, 10).scheme('green')
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
@@ -97,7 +105,7 @@ function createGUI() {
             steps[1] = round(info.value % 24)
         }
         );
-    gui.slider('sldBleu', 50, height - 20, width - 100, 10).scheme('blue')
+    gui.slider('sldBleu', 50, 290, width - 100, 10).scheme('blue')
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
@@ -106,7 +114,7 @@ function createGUI() {
             steps[2] = round(info.value % 24)
         }
         );
-    gui.slider('slJaune', 50, height - 10, width - 100, 10).scheme('yellow')
+    gui.slider('slJaune', 50, 300, width - 100, 10).scheme('yellow')
         .opaque() // make the control background opaque
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
@@ -115,6 +123,40 @@ function createGUI() {
             steps[3] = round(info.value % 24)
         }
         );
+
+    gui.button('editRouge', 0, 20, 20, 20)
+        .text('edit')
+        .scheme('red')
+        .setAction((info) => {
+            edit == 0 ? edit = null : edit = 0
+        });
+    gui.button('editVert', 0, 50, 20, 20)
+        .text('edit')
+        .scheme('green')
+        .setAction((info) => {
+            edit == 1 ? edit = null : edit = 1
+        });
+    gui.button('editBleu', 0, 80, 20, 20)
+        .text('edit')
+        .scheme('blue')
+        .setAction((info) => {
+            edit == 2 ? edit = null : edit = 2
+        });
+    gui.button('editJaune', 0, 110, 20, 26)
+        .text('edit')
+        .scheme('yellow')
+        .setAction((info) => {
+            edit == 3 ? edit = null : edit = 3
+        });
+
+    // gui.knob('note1', 0, 110);
+    // gui.$('note1').scheme('orange').transparent().track(16).mode('a')
+    //     .limits(0, 360).value(temps[3]).ticks(8, 3)
+    //     .setAction(info => {
+    //         console.log(info)
+    //         // temps[3] = round(info.value % 360);
+    //         //gui.$('lblJaune').text(nfs(temps[3], 0, 0));
+    //     })
 
     // Grid border
     bdr = grid.border(0, 0, grid.nbrCols, grid.nbrRows);

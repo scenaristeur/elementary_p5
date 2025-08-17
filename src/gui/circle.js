@@ -62,6 +62,7 @@ class Cercle {
 
     drawSteps(x, y) {
         const stepAngle = 360 / steps[this.id];
+        this.p.fill(this.color)
         for (let i = 0; i < steps[this.id]; i++) {
             this.p.push();
             this.p.translate(x, y);

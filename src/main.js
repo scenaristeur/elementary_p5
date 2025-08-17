@@ -5,6 +5,7 @@ import { Engine } from "./audio/engine";
 import { Midi } from "./midi";
 import { Synth, computeFrequency } from "./audio/synth";
 import P5Sketch from "./gui/sketch";
+import P5SketchNotes from "./gui/sketch-notes";
 
 
 
@@ -19,6 +20,12 @@ new p5((p) => {
   p.setup = p5Instance.setup.bind(p5Instance);
   p.draw = p5Instance.draw.bind(p5Instance);
 }, document.getElementById('p5-panel'));
+
+new p5((p) => {
+  const p5Instance = new P5SketchNotes(p, noteEmitter);
+  p.setup = p5Instance.setup.bind(p5Instance);
+  p.draw = p5Instance.draw.bind(p5Instance);
+}, document.getElementById('p5-notes'));
 
 ui.init(getStarted);
 
