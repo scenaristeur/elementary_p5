@@ -46,9 +46,13 @@ function createGUI() {
     gui.knob('knbBleu', ...grid.cell(4, 2, 1, 1));
     gui.$('knbBleu').scheme('blue').transparent().track(16).mode('a')
         // .turnangle(300)
-        .limits(0, 100).value(temps[2]).ticks(10, 2)
+        // .limits(0, 100).value(temps[2]).ticks(10, 2)
+        // .setAction(info => {
+        //     temps[2] = info.value; gui.$('lblBleu').text(nfs(temps[2], 1, 1));
+        // })
+        .limits(0, 360).value(temps[1]).ticks(8, 3)
         .setAction(info => {
-            temps[2] = info.value; gui.$('lblBleu').text(nfs(temps[2], 1, 1));
+            temps[2] = round(info.value % 360); gui.$('lblBleu').text(nfs(temps[2], 0, 0));
         })
     // temps 3 jaune
     // gui.label('jaune', ...grid.cell(6, 0, 1, 1)).scheme('yellow').text('JAUNE');
