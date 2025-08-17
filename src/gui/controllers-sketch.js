@@ -1,5 +1,6 @@
 let gui, bdr,
-    temps = [100, 100, 100, 100];
+    temps = [90, 45, 180, 360],
+    isRotating = false; // Global variable to control rotation
 
 function setup() {
     let p5canvas = createCanvas(640, 310);
@@ -56,6 +57,15 @@ function createGUI() {
         .setAction(info => {
             temps[3] = round(info.value % 360); gui.$('lblJaune').text(nfs(temps[3], 0, 0));
         })
+
+    // Start/Stop button
+    gui.button('startStopBtn', 50, 10, 200, 26)
+        .text(isRotating ? 'Stop' : 'Start')
+        .scheme(isRotating ? 'red' : 'green')
+        .setAction((info) => {
+            isRotating = !isRotating;
+            gui.$('startStopBtn').text(isRotating ? 'Stop' : 'Start').scheme(isRotating ? 'red' : 'green');
+        });
 
     // Grid border
     bdr = grid.border(0, 0, grid.nbrCols, grid.nbrRows);

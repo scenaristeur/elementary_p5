@@ -6,15 +6,6 @@ class P5Sketch {
         this.radius = 50;
 
         this.gui = null;
-        this.startButton = this.p.createButton('Start');
-        this.startButton.position(10, 10);
-        this.startButton.mousePressed(() => this.toggleRotation(true));
-
-        this.stopButton = this.p.createButton('Stop');
-        this.stopButton.position(100, 10);
-        this.stopButton.mousePressed(() => this.toggleRotation(false));
-
-        this.isRotating = false;
         this.angle = [0, 0, 0, 0];
     }
 
@@ -62,17 +53,13 @@ class P5Sketch {
         // this.p.fill(255, 255, 0);
         this.p.text(temps[3], centerX + 120, centerY + 40);
 
-        if (this.isRotating) {
+        if (isRotating) { // Use global isRotating variable
             const frameRate = this.p.frameRate();
             this.angle[0] += (temps[0] / frameRate);
             this.angle[1] += (temps[1] / frameRate);
             this.angle[2] += (temps[2] / frameRate);
             this.angle[3] += (temps[3] / frameRate);
         }
-    }
-
-    toggleRotation(start) {
-        this.isRotating = start;
     }
 }
 
