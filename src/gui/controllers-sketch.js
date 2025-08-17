@@ -1,6 +1,8 @@
 let gui, bdr,
     temps = [90, 45, 180, 360],
+    steps = [12, 12, 12, 12],
     isRotating = false; // Global variable to control rotation
+reset = false
 
 function setup() {
     let p5canvas = createCanvas(640, 310);
@@ -21,6 +23,7 @@ function createGUI() {
     // temps 0 rouge
     gui.label('rouge', ...grid.cell(0, 0, 1, 1)).scheme('red').text('ROUGE');
     gui.label('lblRouge', ...grid.cell(0, 1, 1, 1)).scheme('red').text(temps[0]);
+
     gui.knob('knbRouge', ...grid.cell(0, 2, 1, 1));
     gui.$('knbRouge').scheme('red').transparent().track(16).mode('a')
         .limits(0, 360).value(temps[0]).ticks(8, 3)
@@ -66,6 +69,48 @@ function createGUI() {
             isRotating = !isRotating;
             gui.$('startStopBtn').text(isRotating ? 'Stop' : 'Start').scheme(isRotating ? 'red' : 'green');
         });
+
+    // Reset button
+    gui.button('resetBtn', 250, 10, 200, 26)
+        .text('Reset')
+        .scheme('gray')
+        .setAction((info) => {
+            reset = true
+        });
+
+    // sliders
+    gui.slider('sldRouge', 50, height - 40, width - 100, 10).scheme('red')
+        .opaque() // make the control background opaque
+        .ticks(2, 10) // Make major and minor ticks
+        .limits(1, 24) // Set the min and max permitted value 
+        .setAction((info) => {
+            steps[0] = round(info.value % 24)
+        }
+        );
+    gui.slider('sldVert', 50, height - 30, width - 100, 10).scheme('green')
+        .opaque() // make the control background opaque
+        .ticks(2, 10) // Make major and minor ticks
+        .limits(1, 24) // Set the min and max permitted value 
+        .setAction((info) => {
+            steps[0] = round(info.value % 24)
+        }
+        );
+    gui.slider('sldBleu', 50, height - 20, width - 100, 10).scheme('blue')
+        .opaque() // make the control background opaque
+        .ticks(2, 10) // Make major and minor ticks
+        .limits(1, 24) // Set the min and max permitted value 
+        .setAction((info) => {
+            steps[0] = round(info.value % 24)
+        }
+        );
+    gui.slider('slJaune', 50, height - 10, width - 100, 10).scheme('yellow')
+        .opaque() // make the control background opaque
+        .ticks(2, 10) // Make major and minor ticks
+        .limits(1, 24) // Set the min and max permitted value 
+        .setAction((info) => {
+            steps[0] = round(info.value % 24)
+        }
+        );
 
     // Grid border
     bdr = grid.border(0, 0, grid.nbrCols, grid.nbrRows);

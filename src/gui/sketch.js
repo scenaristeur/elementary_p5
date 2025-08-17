@@ -12,18 +12,21 @@ class P5Sketch {
     drawNeedle(x, y, radius, angle) {
         this.p.push();
         this.p.translate(x, y);
-        this.p.rotate(this.p.radians(angle));
-        this.p.line(0, -radius, 0, radius);
+        this.p.rotate(this.p.radians(angle) - Math.PI);
+        this.p.line(0, 0, 0, radius); // Adjust needle size to half the radius
         this.p.pop();
     }
 
     setup() {
-        let p5canvas = this.p.createCanvas(800, 600);
-        console.log('Création du canvas en 800*600');
+        let p5canvas = this.p.createCanvas(400, 300);
     }
 
     draw() {
         this.p.background(25);
+        if (reset == true) {
+            this.angle = [0, 0, 0, 0]
+            reset = false
+        }
         const centerX = this.p.width / 2;
         const centerY = this.p.height / 2;
 
