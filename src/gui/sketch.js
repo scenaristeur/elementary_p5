@@ -36,25 +36,25 @@ class P5Sketch {
         this.p.circle(centerX, centerY, this.radius);
         this.drawNeedle(centerX, centerY, this.radius, this.angle[0]);
         // this.p.fill(255, 0, 0);
-        this.p.text(temps[0], centerX + 120, centerY - 40);
+        this.p.text(temps[0], centerX + 120, centerY - 60);
 
         this.p.stroke(0, 255, 0);
         this.p.circle(centerX, centerY, this.radius * 2);
         this.drawNeedle(centerX, centerY, this.radius * 2, this.angle[1]);
         // this.p.fill(0, 255, 0);
-        this.p.text(temps[1], centerX + 120, centerY - 20);
+        this.p.text(temps[1], centerX + 120, centerY - 40);
 
         this.p.stroke(0, 0, 255);
         this.p.circle(centerX, centerY, this.radius * 3);
         this.drawNeedle(centerX, centerY, this.radius * 3, this.angle[2]);
         // this.p.fill(0, 0, 255);
-        this.p.text(temps[2], centerX + 120, centerY + 20);
+        this.p.text(temps[2], centerX + 120, centerY - 20);
 
         this.p.stroke(255, 255, 0);
         this.p.circle(centerX, centerY, this.radius * 4);
         this.drawNeedle(centerX, centerY, this.radius * 4, this.angle[3]);
         // this.p.fill(255, 255, 0);
-        this.p.text(temps[3], centerX + 120, centerY + 40);
+        this.p.text(temps[3], centerX + 120, centerY);
 
         if (isRotating) { // Use global isRotating variable
             const frameRate = this.p.frameRate();
