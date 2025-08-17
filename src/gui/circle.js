@@ -1,14 +1,15 @@
 class Cercle {
-    constructor(p, id, color, radius, noteEmitter, afficheX, afficheY) {
+    constructor(p, id, color, radius, noteEmitter, afficheX, afficheY, instrument = "piano") {
         this.p = p;
-        this.id = id
-        this.color = color
+        this.id = id;
+        this.color = color;
         this.radius = radius * (this.id + 1);
-        this.angle = 0
+        this.angle = 0;
         this.lastStepIndex = 0;
         this.noteEmitter = noteEmitter;
-        this.afficheX = afficheX
-        this.afficheY = afficheY
+        this.afficheX = afficheX;
+        this.afficheY = afficheY;
+        this.instrument = instrument;
     }
 
     init() {
@@ -42,14 +43,14 @@ class Cercle {
         }
     }
 
-    detectAndEmitTic(centerX, centerY) {
+    detectAndEmitTic() {
         const stepAngle = 360 / steps[this.id];
         const currentStepIndex = Math.floor(this.angle / stepAngle);
         if (steps[this.id] != 0 && currentStepIndex !== this.lastStepIndex) {
             const midiNote = 60 + (this.radius / 50) * 2; // Different MIDI note for each circle
-            this.noteEmitter.emit("play", { midiNote });
+            this.noteEmitter.emit("play", { midiNote, instrument: this.instrument });
             setTimeout(() => {
-                this.noteEmitter.emit("stop", { midiNote });
+                this.noteEmitter.emit("stop", { midiNote, instrument: this.instrument });
                 console.log("stop");
             }, 100);
             this.lastStepIndex = currentStepIndex;

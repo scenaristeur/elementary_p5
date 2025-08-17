@@ -4,6 +4,7 @@
 
 import { el } from "@elemaudio/core";
 import { PianoVoice } from "./pianoVoice.js";
+import { GuitarVoice } from "./guitarVoice.js";
 
 export class Synth {
   constructor() {
@@ -19,14 +20,14 @@ export class Synth {
    * @param {number} midiNote The note to play.
    * @returns {ElemNode}
    */
-  playNote(midiNote) {
+  playNote(midiNote, instrument = 'piano') {
     const key = `v${midiNote}`;
     const freq = computeFrequency(midiNote);
 
     // Add note to voices after removing previous instances.
     this.voices = this.voices
       .filter((voice) => voice.key !== key)
-      .concat(new PianoVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release))
+      .concat(instrument === 'piano' ? new PianoVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release) : new GuitarVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release))
       .slice(-8);
     console.log(this.voices)
 

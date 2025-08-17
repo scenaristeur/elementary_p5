@@ -23,16 +23,16 @@ new p5((p) => {
 ui.init(getStarted);
 
 // Play note and update indicators
-noteEmitter.on("play", ({ midiNote }) => {
+noteEmitter.on("play", ({ midiNote, instrument }) => {
   console.log("noteemitter", midiNote)
-  engine.render(synth.playNote(midiNote));
+  engine.render(synth.playNote(midiNote, instrument));
   ui.setMIDINote(midiNote);
   ui.setFrequency(computeFrequency(midiNote));
 });
 
 // Stop note
-noteEmitter.on("stop", ({ midiNote }) => {
-  engine.render(synth.stopNote(midiNote));
+noteEmitter.on("stop", ({ midiNote, instrument }) => {
+  engine.render(synth.stopNote(midiNote, instrument));
 });
 
 // Stop all notes
