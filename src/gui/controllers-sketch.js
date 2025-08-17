@@ -92,7 +92,7 @@ function createGUI() {
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
         .setAction((info) => {
-            steps[0] = round(info.value % 24)
+            steps[1] = round(info.value % 24)
         }
         );
     gui.slider('sldBleu', 50, height - 20, width - 100, 10).scheme('blue')
@@ -100,7 +100,7 @@ function createGUI() {
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
         .setAction((info) => {
-            steps[0] = round(info.value % 24)
+            steps[2] = round(info.value % 24)
         }
         );
     gui.slider('slJaune', 50, height - 10, width - 100, 10).scheme('yellow')
@@ -108,7 +108,7 @@ function createGUI() {
         .ticks(2, 10) // Make major and minor ticks
         .limits(1, 24) // Set the min and max permitted value 
         .setAction((info) => {
-            steps[0] = round(info.value % 24)
+            steps[3] = round(info.value % 24)
         }
         );
 
