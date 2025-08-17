@@ -21,11 +21,11 @@ class P5Sketch {
         ];
     }
 
-    setup() {
+    async setup() {
         let p5canvas = this.p.createCanvas(400, 300);
-        this.circles.forEach(circle => {
-            circle.init();
-        })
+        for (const circle of this.circles) {
+            await circle.init();
+        }
     }
 
     draw() {

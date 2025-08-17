@@ -22,6 +22,7 @@ export class Synth {
       .filter((voice) => voice.key !== key)
       .concat({ gate: 1, freq, key })
       .slice(-8);
+    console.log(this.voices)
 
     return synth(this.voices);
   }
