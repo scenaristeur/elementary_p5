@@ -1,10 +1,17 @@
 import Emittery from "emittery";
-
 import "./style.css";
 import * as ui from "./ui";
 import { Engine } from "./audio/engine";
 import { Midi } from "./midi";
 import { Synth, computeFrequency } from "./audio/synth";
+import P5Sketch from "./gui/sketch";
+
+console.log('Initialisation de P5Sketch');
+new p5((p) => {
+  const p5Instance = new P5Sketch(p);
+  p.setup = p5Instance.setup.bind(p5Instance);
+  p.draw = p5Instance.draw.bind(p5Instance);
+}, document.getElementById('p5-panel'));
 
 const noteEmitter = new Emittery();
 const engine = new Engine();

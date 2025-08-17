@@ -1,29 +1,41 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/midi.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elementary WebMIDI</title>
-  </head>
-  <body>
-    <div id="app">
-      <div id="header">Elementary Web MIDI Demo</div>
-      <div id="get-started">
-        <button id="get-started-button">Get Started</button>
-      </div>
-      <div id="indicators" style="display: none">
-        <div class="card">
-          <span>MIDI Note</span>
-          <span id="midi-note">0</span>
-        </div>
-        <div class="card">
-          <span>Frequency</span>
-          <span id="frequency">0 Hz</span>
-        </div>
-      </div>
-      <div id="controllers"></div>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/midi.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elementary WebMIDI</title>
+</head>
+
+<body>
+  <div id="app">
+    <div id="header">Elementary Web MIDI Demo</div>
+
+    <div id="p5-panel"></div>
+    <div id="p5-knobs"></div>
+    <div id="get-started">
+      <button id="get-started-button">Get Started</button>
     </div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <div id="indicators" style="display: none">
+      <div class="card">
+        <span>MIDI Note</span>
+        <span id="midi-note">0</span>
+      </div>
+      <div class="card">
+        <span>Frequency</span>
+        <span id="frequency">0 Hz</span>
+      </div>
+    </div>
+    <div id="controllers"></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+  <script language="javascript" type="text/javascript"
+    src="https://cdn.jsdelivr.net/gh/quarks/canvasGUI/dist/lib/gui.min.js">
+    </script>
+  <script src="./src/gui/controllers-sketch.js"></script>
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+
 </html>
