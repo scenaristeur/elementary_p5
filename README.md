@@ -1,3 +1,7 @@
+# current dev in tinysynth branch
+
+https://github.com/scenaristeur/elementary_p5/tree/tinysynth
+
 # elementary-webmidi-demo
 
 This repository demonstrates how to use Elementary Audio with the Web MIDI API in a web app. For a tour of the app, see the [tutorial](https://www.elementary.audio/docs/tutorials/web-midi) which is also available in [TUTORIAL.md](TUTORIAL.md).
