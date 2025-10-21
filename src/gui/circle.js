@@ -1,10 +1,10 @@
 let synth = new WebAudioTinySynth({ quality: 1, useReverb: 0 });
-const timbres = {
-    0: '[{ w: "sine", v: .4, d: 0.7, r: 0.1, }, { w: "triangle", v: 3, d: 0.7, s: 0.1, g: 1, a: 0.01, k: -1.2 }]', // grand piano
-    1: '[{w:"sine",v:0.3,d:0.5,f:1,},{w:"triangle",v:5,t:3,f:-1,d:1,s:0.1,g:1,}]', // 25 accostic guitar nylon
-    2: '[{w:"sine",v:0.3,d:0.2,r:0.2,},{w:"sine",v:7,t:11,d:0.03,g:1,}]', //xylophone
-    3: '[{w:"sine",v:0.7,d:0.1,r:0.1,},{w:"sine",v:22,t:7,d:0.05,g:1,}]' // agogo
-}
+// const timbres = {
+//     0: '[{ w: "sine", v: .4, d: 0.7, r: 0.1, }, { w: "triangle", v: 3, d: 0.7, s: 0.1, g: 1, a: 0.01, k: -1.2 }]', // grand piano
+//     1: '[{w:"sine",v:0.3,d:0.5,f:1,},{w:"triangle",v:5,t:3,f:-1,d:1,s:0.1,g:1,}]', // 25 accostic guitar nylon
+//     2: '[{w:"sine",v:0.3,d:0.2,r:0.2,},{w:"sine",v:7,t:11,d:0.03,g:1,}]', //xylophone
+//     3: '[{w:"sine",v:0.7,d:0.1,r:0.1,},{w:"sine",v:22,t:7,d:0.05,g:1,}]' // agogo
+// }
 
 class Cercle {
     constructor(p, id, color, radius, noteEmitter, afficheX, afficheY, instrument = "piano") {
@@ -96,6 +96,7 @@ class Cercle {
         if (synth) {
             // synth.send([0xc0, p]);
             synth = new WebAudioTinySynth({ quality: 1, useReverb: 0 });
+            synth.setProgram(this.id, this.id)
         }
     }
 

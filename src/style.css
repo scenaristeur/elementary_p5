@@ -51,7 +51,8 @@ body {
   grid-auto-columns: 1fr 1fr;
   place-items: center;
   margin: 0 auto;
-  font-size: 4em;
+
+  font-size: 1em;
 }
 
 #p5-knobs {
@@ -76,7 +77,7 @@ body {
   display: grid;
   grid-auto-flow: row;
   grid-auto-columns: 1fr 1fr;
-  padding: 2em;
+  padding: .5em;
   text-align: center;
 }
 

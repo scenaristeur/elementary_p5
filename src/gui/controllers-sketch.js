@@ -2,7 +2,7 @@ let gui, bdr,
     temps = [90, 45, 30, 36],
     steps = [8, 4, 6, 12],
     notes = {
-        0: [],
+        0: [{ note: 60, velocity: 40, offset: -10 }],
         1: [],
         2: [],
         3: []
@@ -14,7 +14,7 @@ reset = false,
 
 function setup() {
     let p5canvas = createCanvas(640, 310);
-    p5canvas.parent('p5-panel')
+    p5canvas.parent('p5-knobs')
     gui = GUI.get(p5canvas);
     createGUI();
 }
@@ -24,8 +24,9 @@ function draw() {
 }
 
 function createGUI() {
-    gui.scheme('blue').textSize(16);
+    gui.scheme('yellow').textSize(16);
     let grid = gui.grid(70, 50, 550, 260).cols(8); // Increase columns to 8
+    console.log("grid", grid)
     grid.insets(8, 3).size([20, 5, 20, 5, 20, 5, 20, 5], [30, 30, 150]); // Reduce knob size to 20
 
     // temps 0 rouge

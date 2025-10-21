@@ -54,13 +54,20 @@ export class Midi {
     this.selectedInput.addListener("noteon", (event) => {
       const midiNote = event.note.number;
       console.log(midiNote)
-      this.noteEmitter.emit("play", { midiNote });
+      // this.noteEmitter.emit("play", { midiNote });
+      this.noteEmitter.emit("play", { midiNote: midiNote, instrument: "piano" });
+      // this.noteEmitter.emit("play", { midiNote: midiNote, instrument: "guitar" });
     });
 
     // Add note off listener
     this.selectedInput.addListener("noteoff", (event) => {
       const midiNote = event.note.number;
       this.noteEmitter.emit("stop", { midiNote });
+    });
+
+    // other listener 
+    this.selectedInput.addListener("*", (event) => {
+      console.log("######event######", event)
     });
   }
 
