@@ -1,0 +1,248 @@
+{
+    "knobs": {
+        "112": {
+            "id": "knob_112",
+            "name": "knob_1",
+            "type": "knob",
+            "order": 1
+        },
+        "74": {
+            "id": "knob_74",
+            "name": "knob_2",
+            "type": "knob",
+            "order": 2
+        },
+        "71": {
+            "id": "knob_71",
+            "name": "knob_3",
+            "type": "knob",
+            "order": 3
+        },
+        "76": {
+            "id": "knob_76",
+            "name": "knob_4",
+            "type": "knob",
+            "order": 4
+        },
+        "77": {
+            "id": "knob_77",
+            "name": "knob_5",
+            "type": "knob",
+            "order": 5
+        },
+        "93": {
+            "id": "knob_93",
+            "name": "knob_6",
+            "type": "knob",
+            "order": 6
+        },
+        "73": {
+            "id": "knob_73",
+            "name": "knob_7",
+            "type": "knob",
+            "order": 7
+        },
+        "75": {
+            "id": "knob_75",
+            "name": "knob_8",
+            "type": "knob",
+            "order": 8
+        },
+        "114": {
+            "id": "knob_114",
+            "name": "knob_9",
+            "type": "knob",
+            "order": 9
+        },
+        "18": {
+            "id": "knob_18",
+            "name": "knob_10",
+            "type": "knob",
+            "order": 10
+        },
+        "19": {
+            "id": "knob_19",
+            "name": "knob_11",
+            "type": "knob",
+            "order": 11
+        },
+        "16": {
+            "id": "knob_16",
+            "name": "knob_12",
+            "type": "knob",
+            "order": 12
+        },
+        "17": {
+            "id": "knob_17",
+            "name": "knob_13",
+            "type": "knob",
+            "order": 13
+        },
+        "91": {
+            "id": "knob_91",
+            "name": "knob_14",
+            "type": "knob",
+            "order": 14
+        },
+        "79": {
+            "id": "knob_79",
+            "name": "knob_15",
+            "type": "knob",
+            "order": 15
+        },
+        "72": {
+            "id": "knob_72",
+            "name": "knob_16",
+            "type": "knob",
+            "order": 16
+        }
+    },
+    "pads": {
+        "36": {
+            "id": "pad_36",
+            "name": "pad_1",
+            "type": "pad",
+            "order": 1
+        },
+        "37": {
+            "id": "pad_37",
+            "name": "pad_2",
+            "type": "pad",
+            "order": 2
+        },
+        "38": {
+            "id": "pad_38",
+            "name": "pad_3",
+            "type": "pad",
+            "order": 3
+        },
+        "39": {
+            "id": "pad_39",
+            "name": "pad_4",
+            "type": "pad",
+            "order": 4
+        },
+        "40": {
+            "id": "pad_40",
+            "name": "pad_5",
+            "type": "pad",
+            "order": 5
+        },
+        "41": {
+            "id": "pad_41",
+            "name": "pad_6",
+            "type": "pad",
+            "order": 6
+        },
+        "42": {
+            "id": "pad_42",
+            "name": "pad_7",
+            "type": "pad",
+            "order": 7
+        },
+        "43": {
+            "id": "pad_43",
+            "name": "pad_8",
+            "type": "pad",
+            "order": 8
+        },
+        "22": {
+            "id": "pad_22",
+            "name": "pad_9",
+            "type": "pad",
+            "order": 9
+        },
+        "23": {
+            "id": "pad_23",
+            "name": "pad_10",
+            "type": "pad",
+            "order": 10
+        },
+        "24": {
+            "id": "pad_24",
+            "name": "pad_11",
+            "type": "pad",
+            "order": 11
+        },
+        "25": {
+            "id": "pad_25",
+            "name": "pad_12",
+            "type": "pad",
+            "order": 12
+        },
+        "26": {
+            "id": "pad_26",
+            "name": "pad_13",
+            "type": "pad",
+            "order": 13
+        },
+        "27": {
+            "id": "pad_27",
+            "name": "pad_14",
+            "type": "pad",
+            "order": 14
+        },
+        "28": {
+            "id": "pad_28",
+            "name": "pad_15",
+            "type": "pad",
+            "order": 15
+        },
+        "29": {
+            "id": "pad_29",
+            "name": "pad_16",
+            "type": "pad",
+            "order": 16
+        }
+    },
+    "notes": {
+        "0": {
+            "id": "C",
+            "name": "Do"
+        },
+        "1": {
+            "id": "C#",
+            "name": "Do#"
+        },
+        "2": {
+            "id": "D",
+            "name": "Ré"
+        },
+        "3": {
+            "id": "D#",
+            "name": "Ré#"
+        },
+        "4": {
+            "id": "E",
+            "name": "Mi"
+        },
+        "5": {
+            "id": "F",
+            "name": "Fa"
+        },
+        "6": {
+            "id": "F#",
+            "name": "Fa#"
+        },
+        "7": {
+            "id": "G",
+            "name": "Sol"
+        },
+        "8": {
+            "id": "G#",
+            "name": "Sol#"
+        },
+        "9": {
+            "id": "A",
+            "name": "La"
+        },
+        "10": {
+            "id": "A#",
+            "name": "La#"
+        },
+        "11": {
+            "id": "B",
+            "name": "Si"
+        }
+    }
+}

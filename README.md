@@ -14,6 +14,13 @@
 - p5js onion https://www.youtube.com/watch?v=cRzHaiL9HCE pendulum https://www.youtube.com/watch?v=GqVyz-8AGcA, rainbow pendulum https://www.youtube.com/watch?v=WeSytBEVtL8 , hexagonal https://www.youtube.com/watch?v=6ZOn9nCIjVc
 - coding adventure https://www.youtube.com/watch?v=4fkRdKQ3DSM&list=PLnJOmsprq3bErSNvxK0OV-Adh1uxRhVdo
 
+# midi all messages
+
+webmidi lib does not catch knobs messages
+-> https://editor.p5js.org/mrbombmusic/sketches/AHwJyjCaH
+
+- minilab mk2 manual : https://www.arturia.com/fr/products/hybrid-synths/minilab-mkii/resources
+
 # timbre editor :
 
 https://g200kg.github.io/webaudio-tinysynth/soundedit.html
