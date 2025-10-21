@@ -1,5 +1,7 @@
 # elementary-webmidi-demo
 
+![alt text](image.png)
+
 # docs
 
 - https://www.youtube.com/watch?v=xIOpQbL9tAM
